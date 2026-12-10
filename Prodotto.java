@@ -43,4 +43,8 @@ public class Prodotto {
         return quantita;
     }
 
+    public String toString() {
+        return "Codice: " + codice + "\nNome: " + nome + "\nPrezzo: " + prezzo + "Quantita': " + quantita;
+    }
+
 }
