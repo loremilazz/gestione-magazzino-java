@@ -34,4 +34,24 @@ public class Magazzino {
         }
         return null;
     }
+
+    double calcolaValoreTotale() {
+        double valoreTotale = 0;
+        for (int i = 0; i < numeroProdotti; i++) {
+            valoreTotale += (elencoProdotti[i].getPrezzo() * elencoProdotti[i].getQuantita());
+        }
+        return valoreTotale;
+    }
+
+    boolean aggiornaQuantita(String codice, int nuovaQuantita) {
+        for (int i = 0; i < numeroProdotti; i++) {
+            if (elencoProdotti[i].getCodice().equalsIgnoreCase(codice)) {
+                if (nuovaQuantita > 0) {
+                    elencoProdotti[i].setQuanita(nuovaQuantita);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }
